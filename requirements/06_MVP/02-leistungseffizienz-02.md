@@ -4,4 +4,4 @@
 Die gleichzeitige Reservierung desselben Raums darf niemals zu mehr als einer bestätigten Buchung für denselben Zeitraum führen.
 
 ## Beschreibung
-Das System muss die Verfügbarkeitsprüfung und das Anlegen der Reservierung als atomare Datenoperation ausführen. Unter 100 gleichzeitigen Buchungsversuchen für denselben Raum und Zeitraum erhält höchstens ein Nutzer eine Bestätigung; alle anderen erhalten einen eindeutigen Konfliktstatus. Dadurch bleibt die Datenbank auch bei hoher Nutzung konsistent.
+Egal wieviel Nutzende gleichzeitig versuchen eine Buchung für denselben Raum und Zeitraum zu tätigen, es erhält höchstens eine Person eine Bestätigung; alle anderen erhalten einen eindeutigen Status, dass die Buchung nicht erfolgreich war. Dadurch bleibt die Datenbank auch bei hoher Nutzung konsistent und eindeutig.
