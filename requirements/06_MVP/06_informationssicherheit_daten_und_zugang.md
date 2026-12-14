@@ -1,31 +1,31 @@
-# Kapitel 6 – Informationssicherheit: Daten und Zugang
+# Kapitel 6 – Informationssicherheit: Daten und Zugang (ISO/IEC 25010:2023)
 
 ## Ziel und Relevanz
 
-Die Raumreservierung verarbeitet mindestens Raum- und Belegungsdaten; sofern Konten oder Namen verwendet werden, verarbeitet sie außerdem personenbezogene Daten. Diese müssen vor unberechtigter Einsicht und Veränderung geschützt werden. Zugleich muss nachvollziehbar sein, welcher angemeldete Nutzer eine Aktion ausgelöst hat.
+Informationssicherheit schützt Daten und Funktionen vor unbefugtem Zugriff oder Veränderung und stellt sicher, dass Nutzer und beteiligte Systeme die Identität besitzen, die sie vorgeben. Für die Raumreservierung betrifft dies Raum- und Belegungsdaten sowie gegebenenfalls personenbezogene Kontodaten. Die konkreten Datenklassen und Zugriffsrollen werden im Projekt festgelegt; die Anforderungen schreiben keine bestimmte technische Lösung vor.
 
 ## Anforderungen
 
 ### SEC-01 – Vertraulichkeit
 
-**Anforderung:** Der MVP darf personenbezogene Kontodaten und nicht öffentliche Reservierungsdetails nur Nutzern und Administratoren anzeigen, die für den jeweiligen Datenzugriff berechtigt sind.
+**Anforderung:** Die Raumreservierung muss Informationen, die gemäß der festgelegten Datenklassifizierung zugriffsbeschränkt sind, vor Offenlegung gegenüber nicht berechtigten Nutzern und Systemen schützen.
 
-- **Relevanz:** Unberechtigte Offenlegung kann die Privatsphäre von Studierenden beeinträchtigen.
-- **Identifizierbarkeit:** Gilt für alle personenbezogenen Kontodaten und nicht öffentlichen Reservierungsdetails, die der MVP speichert oder anzeigt.
-- **Überprüfbarkeit:** Mit mindestens einem berechtigten Nutzerkonto, einem nicht berechtigten Nutzerkonto und einem nicht angemeldeten Zugriff werden die geschützten Ansichten und Datenschnittstellen geprüft. Die Anforderung ist erfüllt, wenn nur berechtigte Konten die jeweiligen Daten erhalten und die übrigen Zugriffe keinen geschützten Inhalt offenlegen.
+- **Relevanz:** Unberechtigte Offenlegung von Kontodaten oder nicht öffentlichen Reservierungsdetails kann die Privatsphäre von Studierenden beeinträchtigen.
+- **Identifizierbarkeit:** Gilt für alle als zugriffsbeschränkt klassifizierten Informationen und die dazu im Berechtigungskonzept festgelegten Rollen.
+- **Überprüfbarkeit:** Für jede zugriffsbeschränkte Informationsart werden Zugriffe mit berechtigten und nicht berechtigten Identitäten geprüft. Die Anforderung ist erfüllt, wenn berechtigte Identitäten die jeweils freigegebenen Informationen erhalten und nicht berechtigte Identitäten keinen Zugriff darauf erhalten.
 
-### SEC-02 – Integrität von Raum- und Reservierungsdaten
+### SEC-02 – Integrität
 
-**Anforderung:** Der MVP muss Änderungen an Räumen und Reservierungen auf berechtigte Aktionen beschränken und verhindern, dass für denselben Raum widersprüchliche Reservierungen für überlappende Zeiträume als gültig gespeichert werden.
+**Anforderung:** Die Raumreservierung muss gespeicherte Informationen vor unbefugter oder unbemerkter Veränderung schützen und die im fachlichen Datenmodell festgelegten Konsistenzbedingungen für Raum- und Reservierungsdaten einhalten.
 
-- **Relevanz:** Manipulierte oder widersprüchliche Belegungen würden die Verlässlichkeit der Raumplanung untergraben.
-- **Identifizierbarkeit:** Gilt für Raumdaten, Reservierungszeitraum, reservierenden Nutzer sowie Erstellen, Ändern und Stornieren einer Reservierung.
-- **Überprüfbarkeit:** Es wird versucht, Reservierungsdaten ohne Berechtigung zu ändern sowie für denselben Raum überlappende Reservierungen anzulegen. Die Anforderung ist erfüllt, wenn unberechtigte Änderungen abgewiesen werden und höchstens eine der konkurrierenden überlappenden Reservierungen als gültig gespeichert ist.
+- **Relevanz:** Unbefugte oder unbemerkte Änderungen können zu falschen Belegungsinformationen und unzuverlässiger Raumplanung führen.
+- **Identifizierbarkeit:** Gilt für die geschützten Datenobjekte, erlaubten Änderungsrollen und Konsistenzbedingungen, die im Daten- und Berechtigungskonzept festgelegt sind; dazu gehört insbesondere, dass ein Raum nicht für überlappende Zeiträume mehrfach gültig reserviert wird.
+- **Überprüfbarkeit:** Es werden unberechtigte Änderungsversuche und Änderungen, die eine festgelegte Konsistenzbedingung verletzen, geprüft. Die Anforderung ist erfüllt, wenn solche Änderungen abgewiesen oder als nicht vertrauenswürdig erkennbar werden und gültige Änderungen die festgelegten Konsistenzbedingungen einhalten.
 
-### SEC-03 – Authentizität der Nutzer
+### SEC-03 – Authentizität
 
-**Anforderung:** Der MVP muss geschützte Funktionen einer eindeutig angemeldeten Nutzeridentität zuordnen und den Zugriff auf diese Funktionen ohne gültige Anmeldung verweigern.
+**Anforderung:** Vor dem Zugriff auf geschützte Funktionen oder Informationen muss die Raumreservierung die Identität des Nutzers oder Nachbarsystems entsprechend dem festgelegten Berechtigungskonzept verlässlich feststellen.
 
-- **Relevanz:** Ohne verlässliche Identitätszuordnung können Reservierungen nicht sicher einem Nutzer zugeordnet und Berechtigungen nicht durchgesetzt werden.
-- **Identifizierbarkeit:** Gilt für alle Funktionen, die personenbezogene Daten anzeigen oder Reservierungen erstellen, ändern oder stornieren; die dafür zugelassene Anmeldemethode ist in der Betriebsfreigabe festgelegt.
-- **Überprüfbarkeit:** Geschützte Funktionen werden ohne Anmeldung, mit ungültigen Anmeldedaten und mit einer gültigen Nutzeridentität aufgerufen. Die Anforderung ist erfüllt, wenn die ersten beiden Zugriffe verweigert und Aktionen eines gültig angemeldeten Nutzers seiner Nutzeridentität zugeordnet werden.
+- **Relevanz:** Verlässliche Identitätsfeststellung ermöglicht es, Zugriff auf geschützte Funktionen zu beschränken und Aktionen den dafür verantwortlichen Identitäten zuzuordnen.
+- **Identifizierbarkeit:** Gilt für alle geschützten Funktionen und Informationen sowie für jede zugelassene Nutzer- oder Systemrolle im Berechtigungskonzept.
+- **Überprüfbarkeit:** Zugriffsversuche mit gültigen, ungültigen und fehlenden Identitätsnachweisen werden für jede geschützte Rolle geprüft. Die Anforderung ist erfüllt, wenn nur erfolgreich festgestellte Identitäten gemäß ihren zugewiesenen Berechtigungen Zugriff erhalten und nicht festgestellte Identitäten abgewiesen werden.

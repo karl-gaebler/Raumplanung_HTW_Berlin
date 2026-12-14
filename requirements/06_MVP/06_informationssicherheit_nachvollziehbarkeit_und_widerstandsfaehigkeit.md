@@ -1,31 +1,31 @@
-# Kapitel 6 – Informationssicherheit: Nachvollziehbarkeit und Widerstandsfähigkeit
+# Kapitel 6 – Informationssicherheit: Nachvollziehbarkeit und Widerstandsfähigkeit (ISO/IEC 25010:2023)
 
 ## Ziel und Relevanz
 
-Änderungen an Reservierungen müssen bei Rückfragen nachvollziehbar sein. Der MVP soll außerdem auch bei fehlerhaften Eingaben oder nicht verfügbaren abhängigen Diensten sicher reagieren, statt unbemerkt falsche Zustände zu erzeugen.
+Sicherheitsrelevante Aktionen müssen einer Identität zugeordnet und im erforderlichen Umfang nachvollzogen werden können. Außerdem soll die Raumreservierung ihre Sicherheitsfunktionen auch dann aufrechterhalten, wenn sie gezielten Angriffen ausgesetzt ist. Die Anforderungen unterscheiden die technische Belegbarkeit einzelner Aktionen (Nichtabstreitbarkeit), die Rekonstruktion relevanter Aktivitäten (Verantwortlichkeit) und das Verhalten unter Angriffen (Widerstandsfähigkeit).
 
 ## Anforderungen
 
-### SEC-04 – Nichtabstreitbarkeit relevanter Aktionen
+### SEC-04 – Nichtabstreitbarkeit
 
-**Anforderung:** Der MVP muss das Erstellen, Ändern und Stornieren einer Reservierung mit der angemeldeten Nutzeridentität und dem Zeitpunkt der Aktion protokollieren, sodass die protokollierte Zuordnung nachträglich nicht durch einen normalen Nutzer geändert oder gelöscht werden kann.
+**Anforderung:** Für Aktionen, die im Sicherheits- und Berechtigungskonzept als nachweispflichtig festgelegt sind, muss die Raumreservierung einen geschützten Nachweis speichern, der die Aktion ihrer feststellbaren Identität und ihrem Zeitpunkt zuordnet und nachträgliche unbemerkte Änderungen erkennen lässt.
 
-- **Relevanz:** Bei strittigen Reservierungen muss erkennbar sein, welches Konto die Aktion ausgelöst hat. Dies ist eine technische Nachvollziehbarkeit und keine Aussage über eine rechtliche Beweiskraft.
-- **Identifizierbarkeit:** Gilt für erfolgreiche Aktionen zum Erstellen, Ändern und Stornieren einer Reservierung.
-- **Überprüfbarkeit:** Die genannten Aktionen werden mit Testkonten ausgeführt und die Protokolleinträge geprüft. Die Anforderung ist erfüllt, wenn jeder Eintrag die richtige Nutzeridentität und einen Zeitstempel enthält und ein normaler Nutzer den Eintrag nicht ändern oder löschen kann.
+- **Relevanz:** Bei strittigen Aktionen wie einer Reservierungsänderung muss technisch nachvollziehbar sein, welche Identität die Aktion ausgelöst hat. Daraus wird keine bestimmte rechtliche Beweiskraft abgeleitet.
+- **Identifizierbarkeit:** Gilt für die im Sicherheits- und Berechtigungskonzept als nachweispflichtig markierten Aktionen und deren festgelegte Identitäts-, Zeit- und Nachweisdaten.
+- **Überprüfbarkeit:** Für jede nachweispflichtige Aktionsart werden Testaktionen ausgeführt und die zugehörigen Nachweise geprüft. Die Anforderung ist erfüllt, wenn jeder Nachweis die festgelegte Identität und den Zeitpunkt enthält und eine nachträgliche Veränderung erkennbar ist.
 
-### SEC-05 – Verantwortlichkeit und Änderungshistorie
+### SEC-05 – Verantwortlichkeit und Nachvollziehbarkeit
 
-**Anforderung:** Für jede Änderung an einer Reservierung muss der MVP den vorherigen und den neuen Zustand, die ausführende Nutzeridentität und den Zeitpunkt in einer für berechtigte Administratoren einsehbaren Änderungshistorie festhalten.
+**Anforderung:** Die Raumreservierung muss die im Sicherheits- und Berechtigungskonzept festgelegten sicherheitsrelevanten Ereignisse so erfassen, dass eine berechtigte Prüfinstanz die beteiligte Identität, die Aktion, das betroffene Objekt, den Zeitpunkt und das Ergebnis rekonstruieren kann.
 
-- **Relevanz:** Eine Historie ermöglicht es, Änderungen bei Rückfragen oder Prüfungen zu rekonstruieren, statt nur den aktuellen Zustand zu kennen.
-- **Identifizierbarkeit:** Gilt für Erstellen, Ändern und Stornieren einer Reservierung; der vorherige Zustand ist bei einer neu erstellten Reservierung „nicht vorhanden“.
-- **Überprüfbarkeit:** Für jede Änderungsart wird eine Aktion mit einem Testkonto ausgeführt und anschließend die Historie mit einem berechtigten Administratorkonto geprüft. Die Anforderung ist erfüllt, wenn Akteur, Zeitpunkt sowie vorheriger und neuer Zustand korrekt enthalten sind und ein nicht berechtigtes Konto die Historie nicht einsehen kann.
+- **Relevanz:** Eine nachvollziehbare Ereignishistorie unterstützt die Untersuchung von Fehlbedienungen, strittigen Änderungen und Sicherheitsvorfällen.
+- **Identifizierbarkeit:** Gilt für die im Sicherheits- und Berechtigungskonzept als protokollierungspflichtig gekennzeichneten Ereignisse und die dort festgelegten Aufbewahrungs- und Einsichtsberechtigungen.
+- **Überprüfbarkeit:** Für jede protokollierungspflichtige Ereignisart wird ein Testereignis erzeugt und die Rekonstruktion durch eine berechtigte Prüfinstanz geprüft. Die Anforderung ist erfüllt, wenn alle festgelegten Ereignisdaten korrekt vorliegen, innerhalb der festgelegten Aufbewahrungsdauer verfügbar und vor unberechtigter Einsicht geschützt sind.
 
-### SEC-06 – Widerstandsfähigkeit bei Fehlern und ungültigen Eingaben
+### SEC-06 – Widerstandsfähigkeit
 
-**Anforderung:** Der MVP muss ungültige Eingaben und den Ausfall eines für die Reservierung erforderlichen Dienstes erkennbar behandeln und darf in diesen Fällen keine unbestätigte Änderung als erfolgreiche Reservierung ausgeben.
+**Anforderung:** Die Raumreservierung muss bei den im Bedrohungsmodell festgelegten Angriffsszenarien ihre Sicherheitsfunktionen aufrechterhalten und berechtigten Nutzern die vereinbarten Kernfunktionen weiterhin ermöglichen, soweit diese im jeweiligen Szenario sicher ausführbar sind. Angriffe dürfen nicht zu unberechtigtem Zugriff, unbemerkter Veränderung geschützter Daten oder einer fälschlich bestätigten Reservierung führen.
 
-- **Relevanz:** Ein öffentlich oder hochschulweit genutztes Reservierungssystem muss Fehlzustände sicher handhaben, damit Nutzer nicht auf falsche Belegungsinformationen vertrauen.
-- **Identifizierbarkeit:** Gilt für Eingaben zu Raum und Reservierungszeitraum sowie für die im Betriebsentwurf als erforderlich gekennzeichneten Dienste, insbesondere die Speicherung von Reservierungen.
-- **Überprüfbarkeit:** Es werden ungültige Raum- und Zeitangaben sowie ein Ausfall eines erforderlichen Dienstes simuliert. Die Anforderung ist erfüllt, wenn der MVP den Fehler erkennbar meldet, keine Reservierung als erfolgreich bestätigt, sofern sie nicht gespeichert wurde, und nach Wiederherstellung des Dienstes weiterhin konsistente Reservierungsdaten anzeigt.
+- **Relevanz:** Ein hochschulweit erreichbares System kann Ziel missbräuchlicher Zugriffe oder gezielter Angriffe werden. Die geforderte Widerstandsfähigkeit muss sich an den Risiken des konkreten Betriebs orientieren.
+- **Identifizierbarkeit:** Gilt für die im freigegebenen Bedrohungsmodell dokumentierten Angriffsszenarien, geschützten Daten und Sicherheitsfunktionen des MVP.
+- **Überprüfbarkeit:** Die im Bedrohungsmodell festgelegten Szenarien werden in einer Sicherheitsprüfung nachvollzogen. Die Anforderung ist erfüllt, wenn berechtigte Testnutzer die im jeweiligen Szenario sicher ausführbaren Kernfunktionen weiterhin nutzen können, die Sicherheitsfunktionen gemäß Berechtigungskonzept wirksam bleiben und kein Szenario zu unberechtigtem Zugriff, unbemerkter Veränderung geschützter Daten oder einer fälschlich als erfolgreich bestätigten Reservierung führt.
